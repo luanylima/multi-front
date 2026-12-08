@@ -1,93 +1,91 @@
-const mensagem = document.getElementById("mensagem");
 
-function mostrarMensagem(texto) {
-  mensagem.textContent = texto;
-  mensagem.classList.add("mostrar");
+document.addEventListener("DOMContentLoaded", function () {
 
-  setTimeout(() => {
-    mensagem.classList.remove("mostrar");
-  }, 3000);
-}
+  // MENSAGENS
+  const mensagem = document.getElementById("mensagem");
 
-document.getElementById("botaoEntrar").addEventListener("click", () => {
-  const email = prompt("Digite seu e-mail:");
+  function mostrarMensagem(texto) {
+    if (!mensagem) return;
 
-  if (email === null) return;
+    mensagem.textContent = texto;
+    mensagem.classList.add("mostrar");
 
-  if (email.trim() === "") {
-    mostrarMensagem("Preencha o e-mail.");
-    return;
+    setTimeout(() => {
+      mensagem.classList.remove("mostrar");
+    }, 3000);
   }
 
-  mostrarMensagem("Login em desenvolvimento.");
-});
+  // BOTÃO COMEÇAR AGORA → LOGIN
+  const botaoComecar = document.getElementById("botaoComecar");
 
-document.getElementById("botaoComecar").addEventListener("click", () => {
-  const idioma = prompt(
-    "Escolha um idioma:\n1 - Inglês\n2 - Espanhol\n3 - Francês"
-  );
-
-  if (idioma === null) return;
-
-  const idiomas = {
-    1: "Inglês",
-    2: "Espanhol",
-    3: "Francês"
-  };
-
-  if (!idiomas[idioma.trim()]) {
-    mostrarMensagem("Opção inválida.");
-    return;
+  if (botaoComecar) {
+    botaoComecar.addEventListener("click", () => {
+      window.location.href = "/login.html";
+    });
   }
 
-  mostrarMensagem("Idioma escolhido: " + idiomas[idioma.trim()] + ".");
-});
+  // BOTÃO ENTRAR → LOGIN
+  const botaoEntrar = document.getElementById("botaoEntrar");
 
-document.querySelectorAll("[data-recurso]").forEach((botao) => {
-  botao.addEventListener("click", () => {
-    const recurso = botao.dataset.recurso;
+  if (botaoEntrar) {
+    botaoEntrar.addEventListener("click", () => {
+      window.location.href = "/login.html";
+    });
+  }
 
-    if (recurso === "tradução") {
-      const texto = prompt("Digite uma palavra ou frase:");
+  // RECURSOS
+  document.querySelectorAll("[data-recurso]").forEach((botao) => {
+    botao.addEventListener("click", () => {
+      const recurso = botao.dataset.recurso;
 
-      if (texto === null || texto.trim() === "") return;
+      if (recurso === "tradução") {
+        const texto = prompt("Digite uma palavra ou frase:");
 
-      mostrarMensagem("Recurso de tradução em desenvolvimento.");
-    }
+        if (texto === null || texto.trim() === "") return;
 
-    if (recurso === "chat") {
-      mostrarMensagem("Chat em desenvolvimento.");
-    }
+        mostrarMensagem("Recurso de tradução em desenvolvimento.");
+      }
 
-    if (recurso === "progresso") {
-      mostrarMensagem("Progresso em desenvolvimento.");
-    }
+      if (recurso === "chat") {
+        mostrarMensagem("Chat em desenvolvimento.");
+      }
+
+      if (recurso === "progresso") {
+        mostrarMensagem("Progresso em desenvolvimento.");
+      }
+    });
   });
-});
 
-document.getElementById("botaoAvaliacao").addEventListener("click", () => {
-  const idioma = prompt("Qual idioma você deseja aprender?");
+  // PRÉ-AVALIAÇÃO
+  const botaoAvaliacao = document.getElementById("botaoAvaliacao");
 
-  if (idioma === null || idioma.trim() === "") return;
+  if (botaoAvaliacao) {
+    botaoAvaliacao.addEventListener("click", () => {
+      const idioma = prompt("Qual idioma você deseja aprender?");
 
-  const nivel = prompt(
-    "Escolha seu nível:\n1 - Iniciante\n2 - Intermediário\n3 - Avançado"
-  );
+      if (idioma === null || idioma.trim() === "") return;
 
-  if (nivel === null) return;
+      const nivel = prompt(
+        "Escolha seu nível:\n1 - Iniciante\n2 - Intermediário\n3 - Avançado"
+      );
 
-  const niveis = {
-    1: "Iniciante",
-    2: "Intermediário",
-    3: "Avançado"
-  };
+      if (nivel === null) return;
 
-  if (!niveis[nivel.trim()]) {
-    mostrarMensagem("Opção inválida.");
-    return;
+      const niveis = {
+        1: "Iniciante",
+        2: "Intermediário",
+        3: "Avançado"
+      };
+
+      if (!niveis[nivel.trim()]) {
+        mostrarMensagem("Opção inválida.");
+        return;
+      }
+
+      mostrarMensagem(
+        idioma.trim() + " - Nível " + niveis[nivel.trim()] + "."
+      );
+    });
   }
 
-  mostrarMensagem(
-    idioma.trim() + " - Nível " + niveis[nivel.trim()] + "."
-  );
 });

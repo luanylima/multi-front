@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aprendizagem | MultiLínguas</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/aprendizagem.css">
+</head>
+<body>
+  <!-- Navegação principal -->
+  <header class="cabecalho">
+    <a class="logo" href="../index.html">Multi<span>Línguas</span></a>
+
+    <nav class="navegacao" aria-label="Navegação principal">
+      <a href="../index.html">Início</a>
+      <a href="../comofunciona.html">Como funciona</a>
+      <a href="../nossosrecursos.html">Recursos</a>
+      <a href="planos.html">Planos</a>
+      <a href="../login.html">Login</a>
+    </nav>
+  </header>
+
+  <main class="layout">
+    <!-- Estúdio de conversação -->
+    <section class="estudio">
+      <div class="titulo-estudio">
+        <div>
+          <p class="etiqueta">// ÁREA DE PRÁTICA</p>
+          <h1>Aprendizagem e conversação</h1>
+        </div>
+
+        <label class="seletor-idioma" for="idioma">
+          <span>IDIOMA DE ESTUDO</span>
+          <select id="idioma">
+            <option value="en">Inglês</option>
+            <option value="es">Espanhol</option>
+            <option value="fr">Francês</option>
+            <option value="de">Alemão</option>
+            <option value="ja">Japonês</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="direcao">
+        <span id="idiomaOrigem">PORTUGUÊS</span>
+        <button type="button" id="botaoInverter" class="botao-inverter" aria-label="Inverter direção da tradução">⇄</button>
+        <span id="idiomaDestino">INGLÊS</span>
+      </div>
+
+      <div class="controles">
+        <div class="estilos" aria-label="Estilo de vocabulário">
+          <span class="rotulo-controle">ESTILO</span>
+          <button type="button" class="botao-estilo ativo" data-estilo="0">SIMPLES</button>
+          <button type="button" class="botao-estilo" data-estilo="1">FORMAL</button>
+          <button type="button" class="botao-estilo" data-estilo="2">ACADÊMICO</button>
+        </div>
+
+        <label class="filtro" for="filtroSeguro">
+          <span>FILTRO SEGURO <small>8–14 ANOS</small></span>
+          <input type="checkbox" id="filtroSeguro" checked>
+          <span class="chave"><span></span></span>
+        </label>
+      </div>
+
+      <p id="avisoFiltro" class="aviso-filtro" role="alert" aria-live="polite"></p>
+
+      <section id="conversa" class="conversa" aria-label="Conversa">
+        <div class="boas-vindas">
+          <strong>PRONTO PARA PRATICAR?</strong>
+          <p>Escreva uma frase ou escolha uma sugestão para ver a tradução.</p>
+        </div>
+      </section>
+
+      <div class="respostas-rapidas">
+        <span class="rotulo-controle">RESPOSTAS RÁPIDAS</span>
+        <button type="button" class="botao-resposta" data-frase="Como você está hoje?">Como você está?</button>
+        <button type="button" class="botao-resposta" data-frase="Pode repetir, por favor?">Pode repetir?</button>
+        <button type="button" class="botao-resposta" data-frase="Preciso de ajuda com este exercício.">Preciso de ajuda.</button>
+      </div>
+
+      <form id="formularioMensagem" class="formulario-mensagem">
+        <label class="leitor-tela" for="campoMensagem">Digite uma frase</label>
+        <input id="campoMensagem" type="text" placeholder="Escreva na língua indicada acima..." autocomplete="off">
+        <button type="submit">TRADUZIR</button>
+      </form>
+    </section>
+
+    <!-- Painel de evolução -->
+    <aside class="painel-lateral">
+      <h2>EVOLUÇÃO</h2>
+
+      <div class="metricas">
+        <article class="metrica">
+          <span>TEMPO DE PRÁTICA</span>
+          <strong>42 MIN</strong>
+        </article>
+        <article class="metrica">
+          <span>PALAVRAS SALVAS</span>
+          <strong id="totalPalavras">0</strong>
+        </article>
+        <article class="metrica">
+          <span>LIÇÕES CONCLUÍDAS</span>
+          <strong>6</strong>
+        </article>
+      </div>
+
+      <section class="secao-grafico">
+        <h3>PRÁTICA SEMANAL</h3>
+        <div class="grafico" aria-label="Gráfico de prática semanal">
+          <div class="coluna-grafico"><span class="barra barra-40"></span><small>SEG</small></div>
+          <div class="coluna-grafico"><span class="barra barra-65"></span><small>TER</small></div>
+          <div class="coluna-grafico"><span class="barra barra-50"></span><small>QUA</small></div>
+          <div class="coluna-grafico"><span class="barra barra-85"></span><small>QUI</small></div>
+          <div class="coluna-grafico"><span class="barra barra-70"></span><small>SEX</small></div>
+          <div class="coluna-grafico"><span class="barra barra-95"></span><small>SÁB</small></div>
+          <div class="coluna-grafico"><span class="barra barra-30"></span><small>DOM</small></div>
+        </div>
+      </section>
+
+      <section class="secao-dicionario">
+        <h3>MEU DICIONÁRIO</h3>
+        <ul id="listaDicionario">
+          <li class="dicionario-vazio">As frases salvas aparecerão aqui.</li>
+        </ul>
+      </section>
+
+      <button type="button" id="botaoRelatorio" class="botao-relatorio">
+        GERAR RELATÓRIO ESCOLAR (PDF)
+      </button>
+    </aside>
+  </main>
+
+  <script src="../js/aprendizagem.js"></script>
+</body>
+</html>

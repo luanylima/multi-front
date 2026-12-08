@@ -2168,3 +2168,20 @@ code {
     background: var(--branco-industrial);
   }
 }
+
+.btn-voltar {
+  display: inline-block;
+  margin: 20px;
+  padding: 12px 24px;
+  background: #6c4cff;
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.btn-voltar:hover {
+  background: #5035cc;
+  transform: translateY(-2px);
+}
